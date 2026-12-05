@@ -8,11 +8,9 @@
 [![License](https://poser.pugx.org/sunnysideup/wkhtmltopdf-standalone/license)](https://packagist.org/packages/sunnysideup/wkhtmltopdf-standalone)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/wkhtmltopdf-standalone/d/monthly)](https://packagist.org/packages/sunnysideup/wkhtmltopdf-standalone)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/wkhtmltopdf-standalone/classes.xhtml)
+vendor/bin/wkpdftohtml https://www.google.com my-google.pdf
 
 ## Requirements
 
