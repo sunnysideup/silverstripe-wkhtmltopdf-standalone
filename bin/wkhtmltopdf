@@ -19,13 +19,12 @@ fi
 # Always include the global container path first
 GLOBAL_LIBS="/container/application/lib/local-libs/usr/lib/x86_64-linux-gnu"
 
-# Force include the legacy libjpeg path
-JPEG_LIB="/container/application/lib/local-libs/usr/lib/x86_64-linux-gnu"
-if [[ -d "$JPEG_LIB" ]]; then
-  export LD_LIBRARY_PATH="$JPEG_LIB:${LD_LIBRARY_PATH:-}"
-else
-  echo "⚠️ Warning: $JPEG_LIB not found" >&2
-fi
+# Libraries shipped with this module (e.g. libjpeg.so.62), used when the server does not provide them
+for LIBS in "$BASE/local-libs/usr/lib/x86_64-linux-gnu" "$GLOBAL_LIBS"; do
+  if [[ -d "$LIBS" ]]; then
+    export LD_LIBRARY_PATH="$LIBS:${LD_LIBRARY_PATH:-}"
+  fi
+done
 
 # Optional: fontconfig path
 if [[ -d "$BASE/wkhtmltox/usr/local/share/fonts" ]]; then
